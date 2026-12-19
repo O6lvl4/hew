@@ -91,14 +91,14 @@ fn hidden_end(lang: String, source: Bytes, i: Int) -> Int = {
 
 fn lines(lang: String, input: List[String]) -> List[String] = {
   let source = bytes.from_string(list.join(input, "\n"))
-  var out = bytes.new()
+  var out: List[Int] = []
   var hidden = 0
   var i = 0
   while i < bytes.len(source) {
     if i >= hidden then hidden = hidden_end(lang, source, i) else ()
     let b = byte_at(source, i)
-    bytes.push(out, if i < hidden and b != 10 and b != 13 and b != 9 then 32 else b)
+    list.push(out, if i < hidden and b != 10 and b != 13 and b != 9 then 32 else b)
     i = i + 1
   }
-  string.split(bytes.to_string_lossy(out), "\n")
+  string.split(bytes.to_string_lossy(bytes.from_list(out)), "\n")
 }
